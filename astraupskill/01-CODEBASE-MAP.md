@@ -1,6 +1,6 @@
 # Codebase map: ticket fields to JSON bytes
 
-The store entry point is [`deskpilot-clean/src/lib/store.ts`](../deskpilot-clean/src/lib/store.ts). `readDb` ensures `data/deskpilot.json` exists, reads it, and parses the aggregate. `writeDb` serializes writes through a process-local promise queue. `getTicketById` and `updateTicketFields` both filter by `orgId` and ticket id, which is the tenant boundary for this small application.
+The store entry point is [`deskpilot-clean/src/lib/store.ts`](https://github.com/elirc/deskpilot-clean/blob/ce66fd796de22362ab01b0a4fb50805dd301b1b1/src/lib/store.ts). `readDb` ensures `data/deskpilot.json` exists, reads it, and parses the aggregate. `writeDb` serializes writes through a process-local promise queue. `getTicketById` and `updateTicketFields` both filter by `orgId` and ticket id, which is the tenant boundary for this small application.
 
 `updateTicketFields` reads once, finds the scoped ticket, and returns null when no match exists. It builds `oldValue` and `newValue` maps as it compares subject, priority, assignee, and tags. Tags are trimmed, empty values are removed, and duplicates are deduplicated before comparison. If `newValue` is empty, the function returns the existing object immediately. Otherwise it sets `updatedAt`, appends a `ticket.updated` event through `buildEvent`, and calls `writeDb`.
 

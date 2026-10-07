@@ -1,6 +1,6 @@
 # Trace lab: five update requests
 
-Trace [`updateTicketFields`](../deskpilot-clean/src/lib/store.ts) with the fixture used by the runtime suite.
+Trace [`updateTicketFields`](https://github.com/elirc/deskpilot-clean/blob/ce66fd796de22362ab01b0a4fb50805dd301b1b1/src/lib/store.ts) with the fixture used by the runtime suite.
 
 | Step | Empty patch | Equivalent tags | Real change | Wrong tenant | Missing id |
 | --- | --- | --- | --- | --- | --- |
